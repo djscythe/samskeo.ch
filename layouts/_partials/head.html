@@ -62,8 +62,7 @@
 <meta name="theme-color" content="oklch(65% 47.5% 255deg)" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 {{ partial "opengraph.html" . }}
-{{ with "scripts/index.ts"
-  | resources.Get
+{{ with resources.Get "scripts/index.ts"
   | js.Build (dict "minify" true)
   | fingerprint
 }}

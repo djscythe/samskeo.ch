@@ -63,13 +63,13 @@ a {
   text-decoration: none;
 
   &[target="_blank"]::after {
-    content: "\202f↗";
+    display: inline-block;
+    content: "\2009↗";
   }
 }
 
 blockquote {
   color: var(--color-subtext);
-  border-inline-start: 0.0938em solid currentcolor;
 }
 
 body {

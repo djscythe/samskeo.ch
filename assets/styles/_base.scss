@@ -1,3 +1,5 @@
+$width-line: calc(1.5em / 16);
+
 @use "cascadia";
 @use "inter";
 @use "newcm";
@@ -12,12 +14,17 @@ address {
   font-style: inherit;
 }
 
+aside {
+  font-style: italic;
+}
+
 blockquote {
   display: flex;
   padding-inline-start: 1em;
   margin-block: 0.5em;
   margin-inline: 0;
   font-style: italic;
+  border-inline-start: $width-line solid currentcolor;
 }
 
 body {
@@ -172,7 +179,15 @@ sup {
 .sitemap-list {
   @extend %list-reset;
 
+  margin-block: 0.25em;
+  text-box: trim-both cap alphabetic;
+
   ul {
-    margin-inline-start: 1em;
+    padding-inline-start: 0.75em;
+    border-inline-start: $width-line solid var(--color-subtext);
   }
+}
+
+.track-listing :is(td, th):is(:first-child, :last-child) {
+  text-align: end;
 }
