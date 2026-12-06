@@ -3,6 +3,7 @@ $width-line: calc(1.5em / 16);
 @use "cascadia";
 @use "inter";
 @use "newcm";
+@use "splentino";
 
 %list-reset {
   padding: 0;
@@ -16,15 +17,22 @@ address {
 
 aside {
   font-style: italic;
+
+  em {
+    font-style: normal;
+  }
 }
 
 blockquote {
-  display: flex;
   padding-inline-start: 1em;
   margin-block: 0.5em;
   margin-inline: 0;
   font-style: italic;
   border-inline-start: $width-line solid currentcolor;
+
+  em {
+    font-style: normal;
+  }
 }
 
 body {
@@ -41,26 +49,18 @@ samp {
 }
 
 dd {
-  display: inline;
   margin: 0;
-
-  &::after {
-    white-space: pre;
-    content: "\a";
-  }
 }
 
 dl {
+  display: grid;
+  grid-template-columns: auto minmax(50%, 1fr);
+  column-gap: 1em;
   margin-block: 0.5em;
 }
 
 dt {
-  display: inline;
-  font-weight: bolder;
-
-  &::after {
-    content: ": ";
-  }
+  color: var(--color-subtext);
 }
 
 figure {
@@ -84,15 +84,20 @@ h6 {
 }
 
 h1 {
-  font-size: 2em;
+  font-size: 2.5em;
 }
 
 h2 {
-  font-size: 1.4em;
+  font-size: 1.75em;
 }
 
 h3 {
   font-size: 1em;
+}
+
+hr {
+  border: none;
+  border-block-start: $width-line solid;
 }
 
 img,
@@ -150,6 +155,16 @@ sup {
   }
 }
 
+.classical {
+  font-family: Splentino, serif;
+  font-weight: normal;
+  line-height: 1.25;
+
+  &:is(h1) {
+    font-size: 3.5em;
+  }
+}
+
 .cover-image {
   grid-column: 1 / -1;
   inline-size: 100%;
@@ -180,7 +195,7 @@ sup {
   @extend %list-reset;
 
   margin-block: 0.25em;
-  text-box: trim-both cap alphabetic;
+  text-box: trim-both text text;
 
   ul {
     padding-inline-start: 0.75em;

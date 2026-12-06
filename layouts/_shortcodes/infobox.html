@@ -1,0 +1,26 @@
+<dl>
+  <dt>work title</dt>
+  <dd>{{ .Page.Title }}</dd>
+  <dt>year of composition</dt>
+  <dd>{{ .Page.Date.Year }}</dd>
+  <dt>performing forces</dt>
+  <dd>{{ delimit .Page.Params.forces ", " }}</dd>
+  <dt>duration</dt>
+  <dd>c. {{ .Page.Params.duration }}′</dd>
+  {{ with .Page.Resources.Get "downloads/score.pdf" }}
+    <dt>score</dt>
+    <dd>
+      <a href="{{ .RelPermalink }}" target="_blank"
+        >{{ .MediaType.SubType }}</a
+      >
+    </dd>
+  {{ end }}
+  {{ range .Page.Resources.Match "downloads/audio.*" }}
+    <dt>audio</dt>
+    <dd>
+      <a href="{{ .RelPermalink }}" target="_blank"
+        >{{ .MediaType.SubType }}</a
+      >
+    </dd>
+  {{ end }}
+</dl>

@@ -1,0 +1,10 @@
+{{- $src := .Page.Resources.Get (.Get 0) -}}
+<object
+  class="pdf"
+  data="{{ $src.RelPermalink }}"
+  type="{{ $src.MediaType.Type }}"
+  width="640"
+  height="400"
+>
+  download the PDF: <a href="{{ $src.RelPermalink }}">{{ $src.Permalink }}</a>
+</object>

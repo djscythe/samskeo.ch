@@ -71,7 +71,7 @@ implementation of `FnMut` is not general enough
 ...but it actually implements `FnMut<(&'2 Path, &Path)>`, for some specific lifetime `'2`
 ```
 
-'not general enough' is just a pretty wonky way of telling us that the
+‘not general enough' is just a pretty wonky way of telling us that the
 lifetimes in `process`'s parameters are being bound too early, which errors
 because `traverse` is expecting a much more general higher-ranked lifetime. the
 solution was to wrap `process` in a closure before passing it to `traverse`:

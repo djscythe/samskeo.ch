@@ -16,7 +16,7 @@ $width-margin-min: 16px;
 
   --color-accent: oklch(65% 47.5% 255deg);
   --color-background: light-dark(white, #{$color-black});
-  --color-subtext: light-dark(oklch(60% 7.5% 255deg), oklch(55% 5% 255deg));
+  --color-subtext: light-dark(oklch(65% 7.5% 255deg), oklch(60% 5% 255deg));
   --color-overlay: light-dark(oklch(85% 7.5% 255deg), oklch(45% 2.5% 255deg));
   --color-surface: light-dark(oklch(95% 5% 255deg), oklch(30% 2.5% 255deg));
   --color-text: light-dark(#{$color-black}, white);
@@ -68,6 +68,12 @@ a {
   }
 }
 
+audio {
+  display: block;
+  inline-size: 100%;
+  margin-block: 0.5em;
+}
+
 blockquote {
   color: var(--color-subtext);
 }
@@ -96,6 +102,14 @@ h4,
 h5,
 h6 {
   color: var(--color-accent);
+
+  time {
+    color: var(--color-subtext);
+  }
+}
+
+hr {
+  border-block-start-color: var(--color-subtext);
 }
 
 main {
@@ -167,6 +181,12 @@ pre {
   li {
     display: inline;
   }
+}
+
+.pdf {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1.6 / 1;
 }
 
 .sun-ray {
@@ -273,6 +293,7 @@ pre {
 @container main (width >= #{$width-body}) {
   p {
     text-align: justify;
+    hanging-punctuation: first allow-end last;
   }
 }
 

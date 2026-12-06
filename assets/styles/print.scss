@@ -14,10 +14,12 @@ samp {
   white-space: pre-wrap;
 }
 
-main {
+p {
   text-align: justify;
+  hanging-punctuation: first allow-end last;
 }
 
+audio,
 .article-footer,
 .copy-button,
 .footnote-backref,

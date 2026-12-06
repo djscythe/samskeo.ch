@@ -1,16 +1,22 @@
-<figure>
+{{ if .Attributes.caption }}
+  <figure>
+    <blockquote {{ with .Attributes.cite }}cite="{{ . }}"{{ end }}>
+      {{ .Text }}
+    </blockquote>
+    {{ with .Attributes.caption }}
+      <figcaption>
+        {{ if $.Attributes.cite }}
+          <a href="{{ . }}">
+            {{ markdownify . }}
+          </a>
+        {{ else }}
+          {{ markdownify . }}
+        {{ end }}
+      </figcaption>
+    {{ end }}
+  </figure>
+{{ else }}
   <blockquote {{ with .Attributes.cite }}cite="{{ . }}"{{ end }}>
     {{ .Text }}
   </blockquote>
-  {{ with .Attributes.caption }}
-    <figcaption>
-      {{ if $.Attributes.cite }}
-        <a href="{{ . }}">
-          {{ markdownify . }}
-        </a>
-      {{ else }}
-        {{ markdownify . }}
-      {{ end }}
-    </figcaption>
-  {{ end }}
-</figure>
+{{ end }}

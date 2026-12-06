@@ -13,6 +13,7 @@
     >
     <h2>
       <a href="{{ .RelPermalink }}">{{ .LinkTitle | markdownify }}</a>
+      <time datetime="{{ .Date.Year }}">({{ .Date.Year }})</time>
     </h2>
   </header>
   <footer class="article-footer">

@@ -16,6 +16,7 @@
     transition: background-color 0.5s;
   }
 
+  :is(h1, h2, h3, h4, h5, h6) time,
   .article-footer,
   .error,
   #page-footer a {
